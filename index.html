@@ -14,10 +14,15 @@
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
 <style>
-:root{color-scheme:light dark;--band:light-dark(#FFBFDC,#3E162B);--page:light-dark(#FFF7FA,#210C17);--well:light-dark(#FFDDEC,#53223B);--ink:light-dark(#331123,#FFECF4);--soft:light-dark(#6F4259,#D3AFC0);--accent:light-dark(#800953,#FFA9D2);--on:light-dark(#FFFFFF,#3E162B);--line:light-dark(#F0C9DA,#532A3F)}
+/* 색: 웹앱의 꾸미기에서 고릅니다 */
+:root{color-scheme:light dark;--font:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;--band:light-dark(#FFBFDC,#3E162B);--page:light-dark(#FFF7FA,#210C17);--well:light-dark(#FFDDEC,#53223B);--ink:light-dark(#331123,#FFECF4);--soft:light-dark(#6F4259,#D3AFC0);--accent:light-dark(#800953,#FFA9D2);--on:light-dark(#FFFFFF,#3E162B);--line:light-dark(#F0C9DA,#532A3F)}
+[data-theme=white]{--band:light-dark(#FFFFFF,#1F1F1F);--page:light-dark(#FFFFFF,#141414);--well:light-dark(#EDEDED,#333333);--ink:light-dark(#191919,#EFEFEF);--soft:light-dark(#595959,#B7B7B7);--accent:light-dark(#191919,#EFEFEF);--on:light-dark(#FFFFFF,#1F1F1F);--line:light-dark(#DDDDDD,#3D3D3D)}
+[data-theme=green]{color-scheme:dark;--band:#0F4C3A;--page:#0B3529;--well:#1B6049;--ink:#FFFFFF;--soft:#CFE3DA;--accent:#FFC7B0;--on:#0F4C3A;--line:#2A6B54}
+[data-theme=blue]{--band:light-dark(#BFE0FF,#10294A);--page:light-dark(#F5FAFF,#0B1C33);--well:light-dark(#DCEDFF,#1D3D66);--ink:light-dark(#0B2545,#E8F3FF);--soft:light-dark(#3D5877,#B4CAE2);--accent:light-dark(#0B4590,#9CCBFF);--on:light-dark(#FFFFFF,#10294A);--line:light-dark(#C5DCF2,#26456C)}
+[data-theme=peach]{--band:light-dark(#FFD9C2,#3A1D10);--page:light-dark(#FFF9F5,#241209);--well:light-dark(#FFE8DA,#522C1B);--ink:light-dark(#3A1A0A,#FFEDE3);--soft:light-dark(#754A38,#DDBCAB);--accent:light-dark(#8A2D0D,#FFB48F);--on:light-dark(#FFFFFF,#3A1D10);--line:light-dark(#F0D2C1,#5A3423)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 var(--font);word-break:keep-all;overflow-wrap:anywhere}
 button,input,select{font:inherit;color:inherit}
 button{border:0;background:none;padding:0;cursor:pointer;min-height:44px}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -29,7 +34,7 @@ h1,h2{margin:0;line-height:1.2}
 input,select{width:100%;height:48px;border:1px solid var(--line);border-radius:14px;padding:0 14px;background:var(--page)}
 label{display:block;font-size:14px;color:var(--soft)}label>*{margin-top:4px;color:var(--ink);font-size:16px}
 header{background:var(--band);padding:calc(env(safe-area-inset-top) + 12px) 0 16px}
-.bar{display:flex;align-items:center;gap:4px}.bar h1{font-size:26px;flex:1}
+.bar{display:flex;align-items:center;gap:4px}.bar h1{font-size:26px;flex:1;white-space:nowrap}@media(max-width:420px){.bar{gap:0}.bar h1{font-size:23px}.bar .ico{width:40px}.bar .quiet{padding:0 12px}}
 .ico{width:44px;height:44px;border-radius:22px;display:grid;place-items:center}
 .ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .grid{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
@@ -47,9 +52,11 @@ main{display:grid;gap:28px;padding-block:20px calc(env(safe-area-inset-bottom) +
 .when{width:62px;color:var(--accent);font-weight:600;font-variant-numeric:tabular-nums}
 .tick{width:44px;height:44px;display:grid;place-items:center;margin-left:-11px;flex:none}
 .tick:before{content:"";box-sizing:border-box;width:22px;height:22px;border-radius:50%;border:2px solid var(--soft)}
-.done .tick:before{border:0;background:var(--accent) center/14px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2 7.5 5.5 11 12 3.5' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
-@media(prefers-color-scheme:dark){.done .tick:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2 7.5 5.5 11 12 3.5' fill='none' stroke='%233E162B' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}}
+.tick:before,.tick:after{grid-area:1/1}.done .tick:before{border:0;background:var(--accent)}
+.done .tick:after{content:"";width:14px;height:14px;background:var(--on);--c:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2 7.5 5.5 11 12 3.5' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;-webkit-mask:var(--c);mask:var(--c)}
 .done .t{color:var(--soft);text-decoration:line-through}
+.listsFirst{display:flex;flex-direction:column}.listsFirst>.wrap{width:100%}.listsFirst header{order:2;padding-top:16px}.listsFirst .wrap:has(>main){order:3}#top{padding-top:calc(env(safe-area-inset-top) + 20px);padding-bottom:28px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}.choices button{border:1px solid var(--line);border-radius:22px;padding:0 14px;display:flex;align-items:center;gap:8px}.choices [aria-pressed=true]{border:2px solid var(--accent);font-weight:700}.choices i{width:20px;height:20px;border-radius:50%;border:1px solid var(--line)}
 .empty{color:var(--soft);padding:14px 0;margin:0}
 .notes{background:var(--well);border-radius:16px;padding:4px 16px;margin-bottom:20px}.notes .row:last-child{border:0}
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);background:var(--well);border-radius:22px;margin-bottom:12px}
@@ -77,17 +84,19 @@ dialog form,.stack{display:grid;gap:14px}.two{display:grid;grid-template-columns
 </div></section>
 
 <div id="app" hidden>
+<div class="wrap" id="top" hidden></div>
 <header><div class="wrap">
   <div class="bar"><h1 id="month"></h1>
     <button class="ico" id="prev" aria-label="이전 달"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
     <button class="ico" id="next" aria-label="다음 달"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
     <button class="quiet" id="toToday">오늘</button>
+    <button class="ico" id="style" aria-label="꾸미기"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.7 0 2.2-1.2 1.7-2.4-.6-1.5.3-2.6 1.8-2.6H18a3 3 0 0 0 3-3c0-5.500-4-10-9-10Z"/><path d="M7.500 12h.01M9.500 7.800h.01M14.500 7.800h.01"/></svg></button>
     <button class="ico" id="setup" aria-label="기기 연결"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18h2"/></svg></button></div>
   <div class="grid" id="names" aria-hidden="true"></div><div class="grid" id="days"></div>
 </div></header>
 <div class="wrap"><main>
   <section><div class="head"><h2 id="dayName"></h2><button class="main" id="newEvent">일정 추가</button></div><div id="events"></div></section>
-  <section><div class="notes" id="notes" hidden></div>
+  <section id="lists"><div class="notes" id="notes" hidden></div>
     <div class="tabs" role="tablist" id="tabs"></div>
     <form class="add" id="quick"><input id="quickText" maxlength="200" required autocomplete="off"><button class="main">추가</button></form>
     <div id="items"></div></section>
@@ -107,6 +116,10 @@ dialog form,.stack{display:grid;gap:14px}.two{display:grid;grid-template-columns
   <form id="codeForm" class="stack"><label>가족 화면이나 위젯에 뜬 6자리 번호<input id="cCode" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="off"></label><button class="main" id="cGo">확인</button></form>
   <div><h2 style="font-size:17px">연결된 기기</h2><div id="devices"></div></div>
   <div class="acts"><button type="button" class="quiet" data-close>닫기</button></div></div></dialog>
+<dialog id="styleBox"><div class="stack"><h2>꾸미기</h2>
+  <div><label>색</label><div class="choices" id="cTheme"></div></div><div><label>글씨체</label><div class="choices" id="cFont"></div></div><div><label>배치</label><div class="choices" id="cOrder"></div></div>
+  <p class="empty" style="padding:0">이 기기에만 적용됩니다.</p>
+  <div class="acts"><button type="button" class="main" data-close>완료</button></div></div></dialog>
 <div id="msg" role="status" hidden></div>
 
 <script>
@@ -120,6 +133,23 @@ const get = (k, d) => { try { return localStorage.getItem(k) ?? d; } catch { ret
 const D = s => new Date(s + "T00:00Z"), S = d => d.toISOString().slice(0, 10), plus = (s, n) => S(new Date(+D(s) + n * 864e5));
 const local = () => { const d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); };
 const say = s => { const d = D(s); return d.getUTCMonth() + 1 + "월 " + d.getUTCDate() + "일 " + W[d.getUTCDay()] + "요일"; };
+// 꾸미기: 이 기기에만 저장
+const LOOK = {
+  Theme: { pink: ["핑크", "#FFBFDC", "#3E162B"], white: ["화이트", "#FFFFFF", "#1F1F1F"], green: ["딥그린", "#0F4C3A", "#0F4C3A"], blue: ["스카이블루", "#BFE0FF", "#10294A"], peach: ["살구", "#FFD9C2", "#3A1D10"] },
+  Font: { basic: ["기본"], round: ["둥근", "Jua", "Jua"], serif: ["명조", "Gowun Batang", "Gowun+Batang:wght@400;700"], hand: ["손글씨", "Gaegu", "Gaegu:wght@400;700"] },
+  Order: { cal: ["달력 먼저"], list: ["목록 먼저"] },
+};
+const chosen = {}; for (const k in LOOK) { const v = get("look" + k); chosen[k] = LOOK[k][v] ? v : Object.keys(LOOK[k])[0]; }
+function dress() {
+  const root = document.documentElement, [, day, night] = LOOK.Theme[chosen.Theme], [, family, query] = LOOK.Font[chosen.Font];
+  root.dataset.theme = chosen.Theme;
+  document.querySelectorAll("meta[name=theme-color]").forEach((m, i) => m.content = i ? night : day);
+  if (family && !$("font-" + chosen.Font)) document.head.append(el("link", { id: "font-" + chosen.Font, rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=" + query + "&display=swap" }));
+  family ? root.style.setProperty("--font", '"' + family + '",system-ui,sans-serif') : root.style.removeProperty("--font");
+  const first = chosen.Order === "list"; $("app").classList.toggle("listsFirst", first); $("top").hidden = !first;
+  first ? $("top").append($("lists")) : document.querySelector("main").append($("lists"));
+  for (const k in LOOK) $("c" + k).replaceChildren(...Object.entries(LOOK[k]).map(([v, [name, color]]) => el("button", { type: "button", "aria-pressed": String(v === chosen[k]), onclick: () => { chosen[k] = v; set("look" + k, v); dress(); } }, k === "Theme" ? el("i", { style: "background:" + color }) : null, name)));
+}
 let key = get("device"), today = local(), picked = today, month = today.slice(0, 7), tab = get("tab", "todo"), data = { events: [], items: [] }, editing = null, pendingCode = null, msgTimer, loadNo = 0;
 if (!LISTS[tab]) tab = "todo";
 
@@ -197,6 +227,7 @@ send($("codeForm"), async () => { const code = $("cCode").value, j = await call(
   if (!j.approved) { pendingCode = code; $("cGo").textContent = "‘" + j.name + "’ 연결하기"; return; }
   pendingCode = null; $("cCode").value = ""; $("cGo").textContent = "확인"; tell("‘" + j.name + "’ 연결했어요."); await drawDevices(); });
 
+dress(); $("style").onclick = () => $("styleBox").showModal();
 document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => b.closest("dialog").close());
 $("newEvent").onclick = () => openEvent(null); $("prev").onclick = () => step(-1); $("next").onclick = () => step(1);
 $("toToday").onclick = () => { picked = today; go(today.slice(0, 7)); };
