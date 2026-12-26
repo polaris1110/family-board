@@ -1,0 +1,11 @@
+{
+  "name": "우리집 보드",
+  "short_name": "우리집 보드",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFBFDC",
+  "theme_color": "#FFBFDC",
+  "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }]
+}

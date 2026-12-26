@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>우리집 보드</title>
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="우리집 보드">
+<meta name="theme-color" content="#FFBFDC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#3E162B" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<style>
+:root{color-scheme:light dark;--band:light-dark(#FFBFDC,#3E162B);--page:light-dark(#FFF7FA,#210C17);--well:light-dark(#FFDDEC,#53223B);--ink:light-dark(#331123,#FFECF4);--soft:light-dark(#6F4259,#D3AFC0);--accent:light-dark(#800953,#FFA9D2);--on:light-dark(#FFFFFF,#3E162B);--line:light-dark(#F0C9DA,#532A3F)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+button,input,select{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1,h2{margin:0;line-height:1.2}
+.wrap{max-width:980px;margin:auto;padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}
+.main{background:var(--accent);color:var(--on);border-radius:22px;padding:0 20px;font-weight:600}
+.quiet{border:1px solid var(--line);border-radius:22px;padding:0 16px}
+.main:disabled{opacity:.5}
+input,select{width:100%;height:48px;border:1px solid var(--line);border-radius:14px;padding:0 14px;background:var(--page)}
+label{display:block;font-size:14px;color:var(--soft)}label>*{margin-top:4px;color:var(--ink);font-size:16px}
+header{background:var(--band);padding:calc(env(safe-area-inset-top) + 12px) 0 16px}
+.bar{display:flex;align-items:center;gap:4px}.bar h1{font-size:26px;flex:1}
+.ico{width:44px;height:44px;border-radius:22px;display:grid;place-items:center}
+.ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
+.grid span{font-size:14px;color:var(--soft)}
+.day{height:46px;display:flex;flex-direction:column;align-items:center;font-variant-numeric:tabular-nums}
+.day b{font-weight:500;width:32px;height:32px;line-height:32px;border-radius:16px}
+.day.out{opacity:.45}.day.now b{background:var(--accent);color:var(--on);font-weight:700}
+.day[aria-pressed=true]:not(.now) b{box-shadow:inset 0 0 0 2px var(--accent)}
+.day i{height:5px;display:flex;gap:3px;margin-top:3px}.day i u{width:5px;height:5px;border-radius:3px;background:var(--accent)}
+main{display:grid;gap:28px;padding-block:20px calc(env(safe-area-inset-bottom) + 40px)}
+@media(min-width:760px){main{grid-template-columns:1fr 1fr;gap:48px}}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px}.head h2{font-size:20px}
+.row{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);min-height:52px}
+.row .t{flex:1;text-align:start;padding:8px 0}.row small{display:block;color:var(--soft);font-size:14px}
+.when{width:62px;color:var(--accent);font-weight:600;font-variant-numeric:tabular-nums}
+.tick{width:44px;height:44px;display:grid;place-items:center;margin-left:-11px;flex:none}
+.tick:before{content:"";box-sizing:border-box;width:22px;height:22px;border-radius:50%;border:2px solid var(--soft)}
+.done .tick:before{border:0;background:var(--accent) center/14px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2 7.5 5.5 11 12 3.5' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+@media(prefers-color-scheme:dark){.done .tick:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2 7.5 5.5 11 12 3.5' fill='none' stroke='%233E162B' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}}
+.done .t{color:var(--soft);text-decoration:line-through}
+.empty{color:var(--soft);padding:14px 0;margin:0}
+.notes{background:var(--well);border-radius:16px;padding:4px 16px;margin-bottom:20px}.notes .row:last-child{border:0}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);background:var(--well);border-radius:22px;margin-bottom:12px}
+.tabs button{border-radius:22px;font-weight:600}.tabs [aria-selected=true]{background:var(--accent);color:var(--on)}
+.add{display:flex;gap:8px;margin-bottom:4px}.add button{flex:none}
+dialog{border:0;border-radius:24px;background:var(--page);color:var(--ink);width:min(440px,calc(100vw - 24px));max-height:86dvh;padding:20px;overflow:auto}
+dialog::backdrop{background:#210C1799}
+dialog form,.stack{display:grid;gap:14px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.acts{display:flex;gap:8px;justify-content:flex-end}.acts .del{margin-right:auto;color:var(--accent);padding:0 8px}
+#gate{min-height:100dvh;display:grid;align-content:center;background:var(--band)}#gate .wrap{max-width:440px;width:100%;display:grid;gap:16px}
+#gate h1{font-size:34px}#gate p{margin:0}
+.code{font-size:48px;font-weight:700;letter-spacing:.06em;font-variant-numeric:tabular-nums;line-height:1.1}
+#msg{position:fixed;inset:auto 16px calc(env(safe-area-inset-bottom) + 16px);margin:auto;max-width:440px;background:var(--ink);color:var(--page);border-radius:16px;padding:12px 16px;z-index:9}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<section id="gate" hidden><div class="wrap">
+  <h1>우리집 보드</h1>
+  <form id="join" class="stack"><p>일정과 할 일, 살 것을 가족이 함께 적는 곳입니다.</p>
+    <label>내 이름<input id="name" maxlength="20" required autocomplete="off" placeholder="예: 엄마"></label>
+    <button class="main">시작하기</button></form>
+  <div id="wait" class="stack" hidden><p>이미 연결된 가족에게 이 번호를 알려 주세요. 가족이 웹앱의 <b>기기 연결</b>에 입력하면 바로 열립니다.</p>
+    <div class="code" id="code" aria-live="polite"></div><button class="quiet" id="again">이름 다시 쓰기</button></div>
+</div></section>
+
+<div id="app" hidden>
+<header><div class="wrap">
+  <div class="bar"><h1 id="month"></h1>
+    <button class="ico" id="prev" aria-label="이전 달"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+    <button class="ico" id="next" aria-label="다음 달"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+    <button class="quiet" id="toToday">오늘</button>
+    <button class="ico" id="setup" aria-label="기기 연결"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18h2"/></svg></button></div>
+  <div class="grid" id="names" aria-hidden="true"></div><div class="grid" id="days"></div>
+</div></header>
+<div class="wrap"><main>
+  <section><div class="head"><h2 id="dayName"></h2><button class="main" id="newEvent">일정 추가</button></div><div id="events"></div></section>
+  <section><div class="notes" id="notes" hidden></div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <form class="add" id="quick"><input id="quickText" maxlength="200" required autocomplete="off"><button class="main">추가</button></form>
+    <div id="items"></div></section>
+</main></div></div>
+
+<dialog id="eventBox"><form id="eventForm"><h2 id="eventHead"></h2>
+  <label>일정<input id="eTitle" maxlength="80" required autocomplete="off"></label>
+  <div class="two"><label>날짜<input id="eDay" type="date" required></label><label>끝나는 날 (선택)<input id="eEnd" type="date"></label></div>
+  <div class="two"><label>시간 (선택)<input id="eTime" type="time"></label><label>반복<select id="eRepeat"><option value="none">안 함</option><option value="weekly">매주</option><option value="monthly">매월</option><option value="yearly">매년</option></select></label></div>
+  <label>누구 (선택)<input id="eWho" maxlength="20" autocomplete="off" placeholder="예: 온 가족"></label>
+  <div class="acts"><button type="button" class="del" id="eDel">삭제</button><button type="button" class="quiet" data-close>취소</button><button class="main">저장</button></div></form></dialog>
+<dialog id="itemBox"><form id="itemForm"><h2 id="itemHead"></h2>
+  <label>내용<input id="iTitle" maxlength="200" required autocomplete="off"></label>
+  <div class="two"><label>언제까지 (선택)<input id="iDue" type="date"></label><label>담당 (선택)<input id="iWho" maxlength="20" autocomplete="off"></label></div>
+  <div class="acts"><button type="button" class="del" id="iDel">삭제</button><button type="button" class="quiet" data-close>취소</button><button class="main">저장</button></div></form></dialog>
+<dialog id="setupBox"><div class="stack"><h2>기기 연결</h2>
+  <form id="codeForm" class="stack"><label>가족 화면이나 위젯에 뜬 6자리 번호<input id="cCode" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="off"></label><button class="main" id="cGo">확인</button></form>
+  <div><h2 style="font-size:17px">연결된 기기</h2><div id="devices"></div></div>
+  <div class="acts"><button type="button" class="quiet" data-close>닫기</button></div></div></dialog>
+<div id="msg" role="status" hidden></div>
+
+<script>
+{
+const API = "https://wdowijkslegghwomokbe.supabase.co/functions/v1/board/";
+const $ = id => document.getElementById(id), pad = n => String(n).padStart(2, "0");
+const LISTS = { todo: ["할 일", "할 일 적기", "할 일이 없습니다."], buy: ["살 것", "살 것 적기", "살 것이 없습니다."], note: ["공지", "가족에게 알릴 말 적기", "올라온 공지가 없습니다."] };
+const REPEAT = { weekly: "매주", monthly: "매월", yearly: "매년" }, W = "일월화수목금토";
+const get = (k, d) => { try { return localStorage.getItem(k) ?? d; } catch { return d; } }, set = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} };
+// Calendar days as UTC dates, so that no time zone shifts them.
+const D = s => new Date(s + "T00:00Z"), S = d => d.toISOString().slice(0, 10), plus = (s, n) => S(new Date(+D(s) + n * 864e5));
+const local = () => { const d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); };
+const say = s => { const d = D(s); return d.getUTCMonth() + 1 + "월 " + d.getUTCDate() + "일 " + W[d.getUTCDay()] + "요일"; };
+let key = get("device"), today = local(), picked = today, month = today.slice(0, 7), tab = get("tab", "todo"), data = { events: [], items: [] }, editing = null, pendingCode = null, msgTimer, loadNo = 0;
+if (!LISTS[tab]) tab = "todo";
+
+const el = (tag, props = {}, ...kids) => { const n = document.createElement(tag); for (const [k, v] of Object.entries(props)) k.startsWith("on") ? n.addEventListener(k.slice(2), v) : k in n && k !== "list" ? n[k] = v : n.setAttribute(k, v); n.append(...kids.filter(k => k != null)); return n; };
+const tell = t => { $("msg").textContent = t; $("msg").hidden = false; clearTimeout(msgTimer); msgTimer = setTimeout(() => $("msg").hidden = true, 3500); };
+async function call(path, body) {
+  let r, j;
+  try { r = await fetch(API + path, { method: body ? "POST" : "GET", headers: { ...(key ? { "x-device": key } : {}), ...(body ? { "content-type": "application/json" } : {}) }, body: body && JSON.stringify(body) }); j = await r.json(); }
+  catch { throw new Error("연결이 되지 않아요. 인터넷을 확인해 주세요."); }
+  if (j.unlinked) { key = null; set("device", null); gate(); throw new Error("이 기기의 연결이 끊겼어요."); }
+  if (!r.ok) throw new Error(j.error ?? "다시 시도해 주세요.");
+  return j;
+}
+const attempt = async (fn, button) => { if (button) button.disabled = true; try { await fn(); } catch (e) { tell(e.message); } finally { if (button) button.disabled = false; } };
+
+function gate(code) { $("app").hidden = true; $("gate").hidden = false; $("join").hidden = !!code; $("wait").hidden = !code; $("code").textContent = code ?? ""; document.querySelectorAll("dialog[open]").forEach(d => d.close()); }
+const range = () => { const first = D(month + "-01"), from = plus(month + "-01", -first.getUTCDay()); return [from, plus(from, 41)]; };
+async function load() {
+  if (!key) return gate();
+  const no = ++loadNo, [from, to] = range(), j = await call("board?from=" + from + "&to=" + to);
+  if (no !== loadNo) return;
+  if (j.pending) return gate(j.code);
+  if (today !== j.today && picked === today) picked = j.today;
+  today = j.today; data = j; $("gate").hidden = true; $("app").hidden = false; draw();
+}
+const on = day => data.events.filter(e => e.day <= day && (e.end ?? e.day) >= day);
+function draw() {
+  const [from] = range(), y = month.slice(0, 4), m = +month.slice(5);
+  $("month").textContent = (y === today.slice(0, 4) ? "" : y + "년 ") + m + "월";
+  $("names").replaceChildren(...[...W].map(c => el("span", {}, c)));
+  const last = D(month + "-01").getUTCDay() + new Date(Date.UTC(+y, m, 0)).getUTCDate() > 35 ? 42 : 35;
+  $("days").replaceChildren(...Array.from({ length: last }, (_, i) => { const d = plus(from, i), n = on(d).length;
+    return el("button", { className: "day" + (d.slice(0, 7) === month ? "" : " out") + (d === today ? " now" : ""), "aria-pressed": String(d === picked), "aria-label": say(d) + (n ? ", 일정 " + n + "개" : ""), onclick: () => { picked = d; if (d.slice(0, 7) !== month) go(d.slice(0, 7)); else draw(); } },
+      el("b", {}, String(+d.slice(8))), el("i", {}, ...Array.from({ length: Math.min(n, 3) }, () => el("u")))); }));
+  $("dayName").textContent = (picked === today ? "오늘, " : "") + say(picked);
+  const list = on(picked);
+  $("events").replaceChildren(...(list.length ? list.map(e => el("div", { className: "row" }, el("span", { className: "when" }, e.time ?? "하루"),
+    el("button", { className: "t", onclick: () => openEvent(e) }, e.title, line([e.who, e.end && +e.day.slice(5, 7) + "/" + +e.day.slice(8) + "~" + +e.end.slice(5, 7) + "/" + +e.end.slice(8), REPEAT[e.repeat]])))) : [el("p", { className: "empty" }, "일정이 없습니다.")]));
+  const notes = data.items.filter(i => i.list === "note" && !i.done);
+  $("notes").hidden = !notes.length || tab === "note"; $("notes").replaceChildren(...notes.slice(-3).reverse().map(i => el("div", { className: "row" }, el("button", { className: "t", onclick: () => openItem(i) }, i.title, line([i.created_by])))));
+  $("tabs").replaceChildren(...Object.entries(LISTS).map(([k, [name]]) => { const n = data.items.filter(i => i.list === k && !i.done).length; return el("button", { role: "tab", "aria-selected": String(k === tab), onclick: () => { tab = k; set("tab", k); draw(); } }, name + (n ? " " + n : "")); }));
+  $("quickText").placeholder = LISTS[tab][1]; $("quickText").setAttribute("aria-label", LISTS[tab][1]);
+  const items = data.items.filter(i => i.list === tab).sort((a, b) => a.done - b.done || (a.due ?? "9").localeCompare(b.due ?? "9"));
+  $("items").replaceChildren(...(items.length ? items.map(i => el("div", { className: "row" + (i.done ? " done" : "") },
+    el("button", { className: "tick", "aria-label": i.title + (i.done ? ", 완료 취소" : ", 완료"), "aria-pressed": String(i.done), onclick: () => tick(i) }),
+    el("button", { className: "t", onclick: () => openItem(i) }, i.title, line([i.due && +i.due.slice(5, 7) + "월 " + +i.due.slice(8) + "일까지" + (i.due < today && !i.done ? ", 지났어요" : ""), i.who, tab === "note" ? i.created_by : null])))) : [el("p", { className: "empty" }, LISTS[tab][2])]));
+}
+const line = parts => { const t = parts.filter(Boolean).join(" · "); return t ? el("small", {}, t) : null; };
+const tick = i => attempt(async () => { i.done = !i.done; draw(); try { await call("done", { id: i.id, done: i.done }); } catch (e) { i.done = !i.done; draw(); throw e; } });
+const go = m => { month = m; data.events = []; draw(); attempt(load); };
+const step = n => { const d = D(month + "-01"); d.setUTCMonth(d.getUTCMonth() + n); go(S(d).slice(0, 7)); };
+
+function openEvent(e) {
+  editing = e; $("eventHead").textContent = e ? "일정 고치기" : "일정 추가"; $("eDel").hidden = !e;
+  const span = e?.end ? (D(e.end) - D(e.day)) / 864e5 : 0;   // a repeat is edited at its first day
+  $("eTitle").value = e?.title ?? ""; $("eDay").value = e?.start ?? picked; $("eEnd").value = span ? plus(e.start, span) : ""; $("eTime").value = e?.time ?? ""; $("eRepeat").value = e?.repeat ?? "none"; $("eWho").value = e?.who ?? "";
+  $("eventBox").showModal();
+}
+function openItem(i) { editing = i; $("itemHead").textContent = LISTS[i.list][0] + " 고치기"; $("iTitle").value = i.title; $("iDue").value = i.due ?? ""; $("iWho").value = i.who; $("itemBox").showModal(); }
+const send = (form, fn) => form.addEventListener("submit", ev => { ev.preventDefault(); attempt(fn, form.querySelector(".main")); });
+const removeBy = (button, what, box) => { let armed = 0; const reset = () => { armed = 0; button.textContent = "삭제"; }; box.addEventListener("close", reset);
+  button.onclick = () => { if (!armed) { armed = 1; button.textContent = what === "event" && editing.repeat !== "none" ? "반복 모두 삭제" : "정말 삭제"; return; } attempt(async () => { await call("delete", { what, id: editing.id }); box.close(); await load(); }, button); }; };
+send($("eventForm"), async () => { const day = $("eDay").value; await call("event", { id: editing?.id, title: $("eTitle").value, day, end: $("eEnd").value || null, time: $("eTime").value || null, repeat: $("eRepeat").value, who: $("eWho").value }); $("eventBox").close(); picked = day; month = day.slice(0, 7); await load(); });
+send($("itemForm"), async () => { await call("item", { id: editing.id, list: editing.list, title: $("iTitle").value, due: $("iDue").value || null, who: $("iWho").value }); $("itemBox").close(); await load(); });
+send($("quick"), async () => { await call("item", { list: tab, title: $("quickText").value }); $("quickText").value = ""; await load(); $("quickText").focus(); });
+removeBy($("eDel"), "event", $("eventBox")); removeBy($("iDel"), "item", $("itemBox"));
+
+send($("join"), async () => { const j = await call("pair", { kind: "web", name: $("name").value }); key = j.device; set("device", key); if (j.approved) await load(); else gate(j.code); });
+$("again").onclick = () => { key = null; set("device", null); gate(); };
+const drawDevices = async () => { const j = await call("devices"); $("devices").replaceChildren(...j.devices.map(d => { let armed = false; return el("div", { className: "row" }, el("span", { className: "t" }, d.name, line([d.kind === "widget" ? "위젯" : "웹앱", d.id === j.me ? "지금 이 기기" : null])),
+  d.id === j.me ? null : el("button", { className: "quiet", onclick: ev => { if (!armed) { armed = true; ev.target.textContent = "정말 끊기"; return; } attempt(async () => { await call("unlink", { id: d.id }); await drawDevices(); }, ev.target); } }, "끊기")); })); };
+$("setup").onclick = () => { pendingCode = null; $("cCode").value = ""; $("cGo").textContent = "확인"; $("setupBox").showModal(); attempt(drawDevices); };
+$("cCode").oninput = () => { pendingCode = null; $("cGo").textContent = "확인"; };
+send($("codeForm"), async () => { const code = $("cCode").value, j = await call("approve", { code, confirm: pendingCode === code });
+  if (!j.approved) { pendingCode = code; $("cGo").textContent = "‘" + j.name + "’ 연결하기"; return; }
+  pendingCode = null; $("cCode").value = ""; $("cGo").textContent = "확인"; tell("‘" + j.name + "’ 연결했어요."); await drawDevices(); });
+
+document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => b.closest("dialog").close());
+$("newEvent").onclick = () => openEvent(null); $("prev").onclick = () => step(-1); $("next").onclick = () => step(1);
+$("toToday").onclick = () => { picked = today; go(today.slice(0, 7)); };
+const refresh = () => { if (key && !document.hidden && !document.querySelector("dialog[open]")) load().catch(() => {}); };
+document.addEventListener("visibilitychange", refresh); setInterval(refresh, 15000);
+attempt(load);
+}
+</script>
+</body>
+</html>
